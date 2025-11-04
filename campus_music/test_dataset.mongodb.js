@@ -666,6 +666,7 @@ db.inscripciones.insertMany([
   { _id: 4, id_estudiante: 10, id_sede: 1, id_curso: 1, fecha_inscripcion: new Date("2024-10-05") },
   { _id: 5, id_estudiante: 1, id_sede: 1, id_curso: 3, fecha_inscripcion: new Date("2024-10-10") },
   { _id: 6, id_estudiante: 9, id_sede: 1, id_curso: 2, fecha_inscripcion: new Date("2024-10-12") },
+  { _id: 31, id_estudiante: 1, id_sede: 1, id_curso: 4, fecha_inscripcion: new Date("2024-09-15") },
   // Inscripciones en Medellín
   { _id: 7, id_estudiante: 3, id_sede: 2, id_curso: 4, fecha_inscripcion: new Date("2024-09-18") },
   { _id: 8, id_estudiante: 4, id_sede: 2, id_curso: 5, fecha_inscripcion: new Date("2024-09-22") },

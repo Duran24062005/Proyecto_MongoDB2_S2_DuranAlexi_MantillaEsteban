@@ -380,3 +380,40 @@ db.inscripciones.aggregate([
     }
   }
 ]);
+
+
+// Examen de mongo  pipelineEstudiantesDestacados
+
+db.inscripciones.aggregate([
+  {
+   $group: {
+     _id:"$id_estudiante",
+     total_inscrip:{$sum:1}
+   }
+  },
+  {
+    $match:{
+      total_inscrip:{$gt:2}
+    }
+  },
+  {
+    $lookup:{
+      from: "usuarios",
+      localField: "id_estudiante",
+      foreignField: "_id",
+      as: "estudiamnte"
+    }
+  },
+  {
+    $project: {
+      _id:1,
+      nombre_estudiante:"$estudiamnte.nombre_usuario",
+      total_cursos:"$total_inscrip"
+    }
+  },
+  {
+    $sort: {
+      total_cursos:-1
+    }
+  }
+]);
