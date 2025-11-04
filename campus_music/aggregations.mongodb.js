@@ -380,3 +380,42 @@ db.inscripciones.aggregate([
     }
   }
 ]);
+
+
+
+
+
+
+
+// pipelineIngresosMensualesPorCurso
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "id_curso",
+      foreignField: "_id",
+      as: "curso_info"
+    }
+  },
+  { $unwind: "$curso_info" },
+  {
+    $group: {
+      _id: "$curso_info.costo",
+      curso: {$first: "$curso_info.nombre_curso"},
+      mes: {$first: "$fecha_inscripcion"}
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      curso: "$curso",
+      mesISO: "$mes",
+      totalIngresos: "$_id"
+    }
+  },
+  {
+    $sort: {
+      mesIso: 1
+    }
+  }
+]);
